@@ -13,18 +13,19 @@ from engine import read_image, assess, overlay, png_bytes
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="DengueLens | Environmental assessment", page_icon="🔎", layout="wide", initial_sidebar_state="collapsed")
 st.markdown('''<style>
-.block-container{max-width:1440px;padding-top:2.5rem;padding-bottom:1.5rem}
+.block-container{max-width:1440px;padding-top:4.75rem!important;padding-bottom:2rem}
 [data-testid="stAppViewContainer"]{background:radial-gradient(ellipse at 2% 0%,#EDE6FF 0%,transparent 40%),radial-gradient(ellipse at 98% 5%,#FFE8D9 0%,transparent 32%),#F6F7FC}
 [data-testid="stVerticalBlock"]{gap:.75rem}
-.dlhead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 5px;color:#292047}.dlbrand{display:flex;align-items:center;gap:11px}.dlbrand svg{width:42px;height:42px;flex:none}.dlname{font-size:26px;font-weight:850;letter-spacing:-.9px;line-height:1.05}.dlsub{font-size:11px;color:#665D80;margin-top:4px}.dlheadnote{font-size:11px;color:#6544AE;font-weight:750;letter-spacing:.4px;text-align:right}
+.dlhead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px 0 12px;margin:0;color:#292047;min-height:58px;box-sizing:border-box}.dlbrand{display:flex;align-items:center;gap:12px;min-width:0}.dlbrand svg{width:42px;height:42px;flex:none}.dlname{font-size:26px;font-weight:850;letter-spacing:-.9px;line-height:1.25;overflow-wrap:anywhere}.dlsub{font-size:12px;color:#665D80;margin-top:3px;line-height:1.45}.dlheadnote{font-size:11px;color:#6544AE;font-weight:750;letter-spacing:.4px;text-align:right}
 .dlhero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(115deg,#382086 0%,#6540C5 51%,#9247B5 82%,#B85387 100%);border-radius:22px;padding:19px 28px;color:white;box-shadow:0 10px 26px #492B8E25}.dlhero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #FFFFFF36;border-radius:50%;right:-85px;top:-80px;box-shadow:0 0 0 24px #FFFFFF0C,0 0 0 48px #FFFFFF08;pointer-events:none}.dlherocopy{position:relative;z-index:1;flex:1}.dlkicker{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#FFE2A2;margin-bottom:6px}.dlherotitle{font-size:clamp(23px,3vw,35px);line-height:1.12;font-weight:850;letter-spacing:-.9px;max-width:770px}.dlherosub{color:#F5EEFF;font-size:13px;line-height:1.5;margin-top:7px;max-width:740px}.dlheroart{width:132px;height:112px;flex:none;position:relative;z-index:1}
-.dlstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 5px}.dlstat{display:flex;align-items:center;gap:11px;background:#F0E9FF;border:1px solid #E4D8FA;border-radius:13px;padding:10px 13px;color:#4D2B9C}.dlstat:nth-child(2){background:#E5F4FD;border-color:#CFE8F7;color:#165D85}.dlstat:nth-child(3){background:#FFF0DE;border-color:#F2DEC3;color:#8A4B18}.dlstat svg{width:29px;height:29px;flex:none}.dlstat b{display:block;font-size:21px;line-height:1.1;letter-spacing:-.5px}.dlstat small{display:block;font-size:11px;margin-top:4px;line-height:1.25}
-.dlsection{font-weight:800;font-size:10px;letter-spacing:1.35px;color:#6C5895;margin:0 0 5px}.dltitle{font-size:19px;font-weight:800;color:#30254A;margin:0 0 5px;line-height:1.2}.dlplaceholder{border:1px solid #DDD8F0;border-radius:16px;min-height:205px;background:linear-gradient(150deg,#FFFFFF,#F2EFFF);padding:15px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#554777}.dlplaceholder svg{width:100px;height:94px;margin-bottom:8px}.dlplaceholder b{font-size:15px;color:#3C2D65}.dlplaceholder span{font-size:12px;line-height:1.4;max-width:235px;margin-top:5px}.dluploadnote{font-size:11px;color:#615873;line-height:1.4}
+.dlintro{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:4px 0 20px;box-sizing:border-box}.dlstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;align-items:stretch}.dlstat{display:flex;align-items:center;gap:11px;background:#F0E9FF;border:1px solid #E4D8FA;border-radius:13px;padding:13px 15px;color:#4D2B9C;min-height:76px;box-sizing:border-box;min-width:0}.dlstat:nth-child(2){background:#E5F4FD;border-color:#CFE8F7;color:#165D85}.dlstat:nth-child(3){background:#FFF0DE;border-color:#F2DEC3;color:#8A4B18}.dlstat svg{width:29px;height:29px;flex:none}.dlstat b{display:block;font-size:21px;line-height:1.1;letter-spacing:-.5px}.dlstat small{display:block;font-size:11px;margin-top:4px;line-height:1.25}
+.dlsectionhead{padding:0 0 10px;min-width:0}.dlsection{font-weight:800;font-size:10px;letter-spacing:1.35px;color:#6C5895;margin:0 0 6px;line-height:1.4}.dltitle{font-size:19px;font-weight:800;color:#30254A;margin:0;line-height:1.3;overflow-wrap:anywhere}.dlplaceholder{border:1px solid #DDD8F0;border-radius:16px;min-height:205px;background:linear-gradient(150deg,#FFFFFF,#F2EFFF);padding:15px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#554777}.dlplaceholder svg{width:100px;height:94px;margin-bottom:8px}.dlplaceholder b{font-size:15px;color:#3C2D65}.dlplaceholder span{font-size:12px;line-height:1.4;max-width:235px;margin-top:5px}.dluploadnote{font-size:11px;color:#615873;line-height:1.5;padding:3px 0 4px}.dldisclaimer{font-size:12px;color:#615873;line-height:1.55;padding:13px 0 4px;margin-top:8px;border-top:1px solid #E5DFF1}
 .dlalert{border:1px solid #F0BBC4;border-left:5px solid #B91C36;background:linear-gradient(125deg,#FFF0F2,#FCE4E8);border-radius:15px;padding:14px 15px;color:#8F1D2B;margin-bottom:8px}.dlalert.review{border-color:#E8C98D;border-left-color:#B36C07;background:linear-gradient(125deg,#FFF8EB,#FFEFCE);color:#754509}.dlalert.wait{border-color:#CFD9EE;border-left-color:#5674A6;background:#F0F4FC;color:#314A76}.dlalert svg{width:20px;height:20px;flex:none}.dlalertlabel{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:850;letter-spacing:1.15px;text-transform:uppercase}.dlalert strong{display:block;font-size:22px;line-height:1.13;letter-spacing:-.45px;margin:7px 0}.dlalert p{font-size:13px;line-height:1.45;margin:0}
 .dlrows{border:1px solid #E1DDEF;background:white;border-radius:13px;padding:2px 12px;margin-bottom:8px}.dlrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EEEAF6;font-size:12px;color:#58536D}.dlrow:last-child{border-bottom:0}.dlrow b{font-size:12px;text-align:right;color:#344865}.dlrow b.found{color:#A32537}.dlrow b.review{color:#875207}.dlmetrics{display:grid;grid-template-columns:1fr 1fr;gap:7px}.dlmetric{padding:9px 11px;border-radius:12px;background:#F0EBFF;border:1px solid #E4D9FA;color:#5234A0}.dlmetric:nth-child(2){background:#EAF3FF;border-color:#D6E7FA;color:#28578B}.dlmetric small{display:block;font-size:11px}.dlmetric strong{font-size:20px;line-height:1.3}
 [data-testid="stFileUploader"]{border-radius:15px;background:#F1EBFC;padding:9px;border:1px solid #DCD0F5}[data-testid="stFileUploaderDropzone"]{background:#fff;border:1px dashed #9876D6;border-radius:11px;min-height:90px}[data-testid="stBaseButton-primary"]{background:linear-gradient(105deg,#5630C8,#8742C7);border:0;color:white;border-radius:11px;font-weight:750;min-height:43px;box-shadow:0 4px 12px #5833B626}[data-testid="stBaseButton-primary"]:hover{background:#5123B4;color:white}[data-testid="stBaseButton-primary"]:disabled{background:#E4DDF2!important;color:#5F5573!important;box-shadow:none!important;opacity:1!important}[data-testid="stBaseButton-primary"]:disabled p{color:#5F5573!important}
-[data-testid="stTabs"] [role="tablist"]{gap:12px}[data-testid="stTabs"] [role="tab"]{font-weight:750;padding:7px 11px}[data-testid="stMetric"]{border:1px solid #E5DEF2;border-radius:13px;padding:12px;background:#fff}[data-testid="stMetricValue"]{color:#5630BC}.dlfoot{border-top:1px solid #E2D9EF;margin-top:12px;padding-top:10px;font-size:11px;color:#625875}
-@media(max-width:700px){.dlheadnote{display:none}.dlname{font-size:22px}.block-container{padding-top:2.2rem}.dlhero{padding:18px}.dlheroart{width:75px;height:75px}.dlherotitle{font-size:25px}.dlstats{gap:5px}.dlstat{padding:8px;gap:3px;flex-direction:column;align-items:flex-start}.dlstat svg{width:19px;height:19px}.dlstat b{font-size:17px}.dlstat small{font-size:10px}.dlplaceholder{min-height:160px}.dlalert strong{font-size:20px}}
+[data-testid="stTabs"] [role="tablist"]{gap:12px}[data-testid="stTabs"] [role="tab"]{font-weight:750;padding:7px 11px}[data-testid="stMetric"]{border:1px solid #E5DEF2;border-radius:13px;padding:12px;background:#fff}[data-testid="stMetricValue"]{color:#5630BC}.dlfoot{border-top:1px solid #E2D9EF;margin-top:18px;padding-top:14px;font-size:11px;color:#625875;line-height:1.5}
+@media(max-width:700px){.dlheadnote{display:none}.dlname{font-size:22px}.block-container{padding-top:4.75rem!important}.dlhero{padding:18px}.dlheroart{width:75px;height:75px}.dlherotitle{font-size:25px}.dlintro{gap:14px;padding-bottom:18px}.dlstats{grid-template-columns:1fr;gap:8px}.dlstat{padding:10px 12px;gap:10px;min-height:0;flex-direction:row;align-items:center}.dlstat svg{width:19px;height:19px}.dlstat b{font-size:17px}.dlstat small{font-size:10px}.dlplaceholder{min-height:160px}.dlalert strong{font-size:20px}}
+@media(max-width:400px){.dlheroart{display:none}.dlherotitle{font-size:23px}.dlhead{padding-bottom:8px}.dlrow{flex-wrap:wrap}.dlrow b{text-align:left}}
 @media(prefers-reduced-motion:no-preference){.dlscanline{animation:dlscan 3s ease-in-out infinite}@keyframes dlscan{0%,100%{transform:translateY(-18px);opacity:.45}50%{transform:translateY(18px);opacity:1}}}
 </style>''',unsafe_allow_html=True)
 st.markdown('''<div class="dlhead"><div class="dlbrand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#6337D4"/><path d="M10 18v-7h8M30 11h8v7M38 30v8h-8M18 38h-8v-8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/><path d="M24 12c-2 5-10 12-10 18a10 10 0 0 0 20 0c0-6-8-13-10-18Z" fill="#FFE09A"/><circle cx="24" cy="29" r="4" fill="#5930BD"/></svg><div><div class="dlname">DengueLens</div><div class="dlsub">Intelligent environmental monitoring</div></div></div><div class="dlheadnote">SEE THE UNSEEN · ACT BEFORE DENGUE</div></div>''',unsafe_allow_html=True)
@@ -71,14 +72,14 @@ def preview(rgb, width=760, height=300):
 
 
 def section(number,title):
-    st.markdown(f'<div class="dlsection">{number}</div><div class="dltitle">{title}</div>',unsafe_allow_html=True)
+    st.markdown(f'<div class="dlsectionhead"><div class="dlsection">{number}</div><div class="dltitle">{title}</div></div>',unsafe_allow_html=True)
 
 scan,research,method=st.tabs(['Live assessment','Performance','Method'])
 with scan:
-    hero_slot=st.empty()
-    stats_slot=st.empty()
-    hero_slot.markdown(HERO,unsafe_allow_html=True)
-    stats_slot.markdown(STATS,unsafe_allow_html=True)
+    # Keep hero and metrics in a single HTML layout; internal grid spacing
+    # is independent of Streamlit widget/placeholder spacing.
+    intro_slot=st.empty()
+    intro_slot.markdown(f'<div class="dlintro">{HERO}{STATS}</div>',unsafe_allow_html=True)
     control, verdict, visual = st.columns([0.88,1.13,1.30],gap='medium')
     with control:
         section('01 / INPUT','Upload a photograph')
@@ -115,8 +116,7 @@ with scan:
     saved=st.session_state.get('dl_result')
     ready=saved is not None and saved[0]==key and im is not None
     if ready:
-        hero_slot.empty()
-        stats_slot.empty()
+        intro_slot.empty()
     with verdict:
         section('02 / DECISION','Assessment result')
         if not ready:
@@ -143,7 +143,7 @@ with scan:
             st.image(preview(im[:,:,::-1]),caption='Awaiting analysis')
         else:
             st.markdown(PLACEHOLDER,unsafe_allow_html=True)
-    st.caption('Environmental image assessment only. Not a dengue diagnosis or safety certification. Verify findings in person; the uncertainty index is not a risk probability.')
+    st.markdown('<div class="dldisclaimer">Environmental image assessment only. Not a dengue diagnosis or safety certification. Verify findings in person; the uncertainty index is not a risk probability.</div>',unsafe_allow_html=True)
     if ready:
         with st.expander('Technical details and exports',expanded=False):
             a,b=st.columns(2)
