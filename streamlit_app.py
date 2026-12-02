@@ -13,21 +13,25 @@ from engine import read_image, assess, overlay, png_bytes
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="DengueLens | Environmental assessment", page_icon="🔎", layout="wide", initial_sidebar_state="collapsed")
 st.markdown('''<style>
-.block-container{max-width:1440px;padding-top:2.4rem;padding-bottom:1.4rem}
-[data-testid="stAppViewContainer"]{background:radial-gradient(ellipse at 0% 0%,#EEE9FF,transparent 42%),radial-gradient(ellipse at 100% 0%,#FFEDE1,transparent 34%),#F8F9FD}
-.dlhead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;border-radius:19px;background:linear-gradient(110deg,#4323A5,#7142D3 54%,#A94092);color:#fff;box-shadow:0 8px 24px #4B278A20;margin-bottom:4px}
-.dlbrand{display:flex;align-items:center;gap:12px}.dlbrand svg{width:42px;height:42px;flex:none}.dlname{font-size:25px;font-weight:800;letter-spacing:-.7px;line-height:1.05}.dlsub{font-size:12px;color:#F2E9FF;margin-top:5px}.dlheadnote{font-size:13px;color:#FFF0C9;font-weight:650;text-align:right}
-.dlsection{font-weight:800;font-size:12px;letter-spacing:1.2px;color:#655184;margin:0 0 5px}.dltitle{font-size:19px;font-weight:780;color:#30254A;margin:0 0 6px;line-height:1.2}
-.dlalert{border:1px solid #F2C1C5;border-left:5px solid #C72C3D;background:#FFF0F1;border-radius:15px;padding:15px 16px;color:#8F1D2B;margin-bottom:10px}.dlalert.review{border-color:#E8C98D;border-left-color:#B36C07;background:#FFF6E5;color:#754509}.dlalert.wait{border-color:#CFD9EE;border-left-color:#5674A6;background:#F0F4FC;color:#314A76}.dlalert svg{width:20px;height:20px;flex:none}.dlalertlabel{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:1.15px;text-transform:uppercase}.dlalert strong{display:block;font-size:23px;line-height:1.12;letter-spacing:-.5px;margin:8px 0}.dlalert p{font-size:13px;line-height:1.45;margin:0}
-.dlrows{border:1px solid #E1DDEF;background:white;border-radius:14px;padding:2px 12px;margin-bottom:9px}.dlrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #EEEAF6;font-size:12px;color:#58536D}.dlrow:last-child{border-bottom:0}.dlrow b{font-size:12px;text-align:right;color:#344865}.dlrow b.found{color:#A32537}.dlrow b.review{color:#875207}
-.dlmetrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dlmetric{padding:10px 12px;border-radius:12px;background:#F0EBFF;border:1px solid #E4D9FA;color:#5234A0}.dlmetric:nth-child(2){background:#EAF3FF;border-color:#D6E7FA;color:#28578B}.dlmetric small{display:block;font-size:11px}.dlmetric strong{font-size:20px;line-height:1.3}
-.dlfoot{border-top:1px solid #E2D9EF;margin-top:14px;padding-top:10px;font-size:12px;color:#625875}
-[data-testid="stFileUploader"]{border-radius:13px;background:#F1EBFC;padding:8px;border:1px solid #DCD0F5}[data-testid="stFileUploaderDropzone"]{background:#fff;border:1px dashed #9876D6;border-radius:10px}
-[data-testid="stBaseButton-primary"]{background:linear-gradient(105deg,#5630C8,#8742C7);border:0;color:white;border-radius:10px;font-weight:750;min-height:42px}[data-testid="stBaseButton-primary"]:hover{background:#5123B4;color:white}
-[data-testid="stTabs"] [role="tab"]{font-weight:700;padding:6px 10px}
-@media(max-width:700px){.dlhead{padding:13px 15px}.dlheadnote{display:none}.dlname{font-size:22px}.block-container{padding-top:2.2rem}.dlalert strong{font-size:21px}}
+.block-container{max-width:1440px;padding-top:2.5rem;padding-bottom:1.5rem}
+[data-testid="stAppViewContainer"]{background:radial-gradient(ellipse at 2% 0%,#EDE6FF 0%,transparent 40%),radial-gradient(ellipse at 98% 5%,#FFE8D9 0%,transparent 32%),#F6F7FC}
+[data-testid="stVerticalBlock"]{gap:.75rem}
+.dlhead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 5px;color:#292047}.dlbrand{display:flex;align-items:center;gap:11px}.dlbrand svg{width:42px;height:42px;flex:none}.dlname{font-size:26px;font-weight:850;letter-spacing:-.9px;line-height:1.05}.dlsub{font-size:11px;color:#665D80;margin-top:4px}.dlheadnote{font-size:11px;color:#6544AE;font-weight:750;letter-spacing:.4px;text-align:right}
+.dlhero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(115deg,#382086 0%,#6540C5 51%,#9247B5 82%,#B85387 100%);border-radius:22px;padding:19px 28px;color:white;box-shadow:0 10px 26px #492B8E25}.dlhero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #FFFFFF36;border-radius:50%;right:-85px;top:-80px;box-shadow:0 0 0 24px #FFFFFF0C,0 0 0 48px #FFFFFF08;pointer-events:none}.dlherocopy{position:relative;z-index:1;flex:1}.dlkicker{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#FFE2A2;margin-bottom:6px}.dlherotitle{font-size:clamp(23px,3vw,35px);line-height:1.12;font-weight:850;letter-spacing:-.9px;max-width:770px}.dlherosub{color:#F5EEFF;font-size:13px;line-height:1.5;margin-top:7px;max-width:740px}.dlheroart{width:132px;height:112px;flex:none;position:relative;z-index:1}
+.dlstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:2px 0 5px}.dlstat{display:flex;align-items:center;gap:11px;background:#F0E9FF;border:1px solid #E4D8FA;border-radius:13px;padding:10px 13px;color:#4D2B9C}.dlstat:nth-child(2){background:#E5F4FD;border-color:#CFE8F7;color:#165D85}.dlstat:nth-child(3){background:#FFF0DE;border-color:#F2DEC3;color:#8A4B18}.dlstat svg{width:29px;height:29px;flex:none}.dlstat b{display:block;font-size:21px;line-height:1.1;letter-spacing:-.5px}.dlstat small{display:block;font-size:11px;margin-top:4px;line-height:1.25}
+.dlsection{font-weight:800;font-size:10px;letter-spacing:1.35px;color:#6C5895;margin:0 0 5px}.dltitle{font-size:19px;font-weight:800;color:#30254A;margin:0 0 5px;line-height:1.2}.dlplaceholder{border:1px solid #DDD8F0;border-radius:16px;min-height:205px;background:linear-gradient(150deg,#FFFFFF,#F2EFFF);padding:15px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#554777}.dlplaceholder svg{width:100px;height:94px;margin-bottom:8px}.dlplaceholder b{font-size:15px;color:#3C2D65}.dlplaceholder span{font-size:12px;line-height:1.4;max-width:235px;margin-top:5px}.dluploadnote{font-size:11px;color:#615873;line-height:1.4}
+.dlalert{border:1px solid #F0BBC4;border-left:5px solid #B91C36;background:linear-gradient(125deg,#FFF0F2,#FCE4E8);border-radius:15px;padding:14px 15px;color:#8F1D2B;margin-bottom:8px}.dlalert.review{border-color:#E8C98D;border-left-color:#B36C07;background:linear-gradient(125deg,#FFF8EB,#FFEFCE);color:#754509}.dlalert.wait{border-color:#CFD9EE;border-left-color:#5674A6;background:#F0F4FC;color:#314A76}.dlalert svg{width:20px;height:20px;flex:none}.dlalertlabel{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:850;letter-spacing:1.15px;text-transform:uppercase}.dlalert strong{display:block;font-size:22px;line-height:1.13;letter-spacing:-.45px;margin:7px 0}.dlalert p{font-size:13px;line-height:1.45;margin:0}
+.dlrows{border:1px solid #E1DDEF;background:white;border-radius:13px;padding:2px 12px;margin-bottom:8px}.dlrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EEEAF6;font-size:12px;color:#58536D}.dlrow:last-child{border-bottom:0}.dlrow b{font-size:12px;text-align:right;color:#344865}.dlrow b.found{color:#A32537}.dlrow b.review{color:#875207}.dlmetrics{display:grid;grid-template-columns:1fr 1fr;gap:7px}.dlmetric{padding:9px 11px;border-radius:12px;background:#F0EBFF;border:1px solid #E4D9FA;color:#5234A0}.dlmetric:nth-child(2){background:#EAF3FF;border-color:#D6E7FA;color:#28578B}.dlmetric small{display:block;font-size:11px}.dlmetric strong{font-size:20px;line-height:1.3}
+[data-testid="stFileUploader"]{border-radius:15px;background:#F1EBFC;padding:9px;border:1px solid #DCD0F5}[data-testid="stFileUploaderDropzone"]{background:#fff;border:1px dashed #9876D6;border-radius:11px;min-height:90px}[data-testid="stBaseButton-primary"]{background:linear-gradient(105deg,#5630C8,#8742C7);border:0;color:white;border-radius:11px;font-weight:750;min-height:43px;box-shadow:0 4px 12px #5833B626}[data-testid="stBaseButton-primary"]:hover{background:#5123B4;color:white}[data-testid="stBaseButton-primary"]:disabled{background:#E4DDF2!important;color:#5F5573!important;box-shadow:none!important;opacity:1!important}[data-testid="stBaseButton-primary"]:disabled p{color:#5F5573!important}
+[data-testid="stTabs"] [role="tablist"]{gap:12px}[data-testid="stTabs"] [role="tab"]{font-weight:750;padding:7px 11px}[data-testid="stMetric"]{border:1px solid #E5DEF2;border-radius:13px;padding:12px;background:#fff}[data-testid="stMetricValue"]{color:#5630BC}.dlfoot{border-top:1px solid #E2D9EF;margin-top:12px;padding-top:10px;font-size:11px;color:#625875}
+@media(max-width:700px){.dlheadnote{display:none}.dlname{font-size:22px}.block-container{padding-top:2.2rem}.dlhero{padding:18px}.dlheroart{width:75px;height:75px}.dlherotitle{font-size:25px}.dlstats{gap:5px}.dlstat{padding:8px;gap:3px;flex-direction:column;align-items:flex-start}.dlstat svg{width:19px;height:19px}.dlstat b{font-size:17px}.dlstat small{font-size:10px}.dlplaceholder{min-height:160px}.dlalert strong{font-size:20px}}
+@media(prefers-reduced-motion:no-preference){.dlscanline{animation:dlscan 3s ease-in-out infinite}@keyframes dlscan{0%,100%{transform:translateY(-18px);opacity:.45}50%{transform:translateY(18px);opacity:1}}}
 </style>''',unsafe_allow_html=True)
-st.markdown('''<div class="dlhead"><div class="dlbrand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#FFFFFF22" stroke="#FFE09A"/><path d="M10 18v-7h8M30 11h8v7M38 30v8h-8M18 38h-8v-8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/><path d="M24 12c-2 5-10 12-10 18a10 10 0 0 0 20 0c0-6-8-13-10-18Z" fill="#FFE09A"/><circle cx="24" cy="29" r="4" fill="#5930BD"/></svg><div><div class="dlname">DengueLens</div><div class="dlsub">Environmental intelligence · AI-assisted source reduction</div></div></div><div class="dlheadnote">See the unseen. Act before dengue.</div></div>''',unsafe_allow_html=True)
+st.markdown('''<div class="dlhead"><div class="dlbrand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#6337D4"/><path d="M10 18v-7h8M30 11h8v7M38 30v8h-8M18 38h-8v-8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/><path d="M24 12c-2 5-10 12-10 18a10 10 0 0 0 20 0c0-6-8-13-10-18Z" fill="#FFE09A"/><circle cx="24" cy="29" r="4" fill="#5930BD"/></svg><div><div class="dlname">DengueLens</div><div class="dlsub">Intelligent environmental monitoring</div></div></div><div class="dlheadnote">SEE THE UNSEEN · ACT BEFORE DENGUE</div></div>''',unsafe_allow_html=True)
+
+HERO = '''<div class="dlhero"><div class="dlherocopy"><div class="dlkicker">AI-POWERED ENVIRONMENTAL INTELLIGENCE</div><div class="dlherotitle">A safer environment starts with a scan.</div><div class="dlherosub">Identify potential breeding containers and visible standing water. Get clear, evidence-guided recommendations for your next step.</div></div><svg class="dlheroart" viewBox="0 0 170 150" fill="none" aria-hidden="true"><circle cx="85" cy="75" r="68" fill="#FFFFFF12"/><circle cx="85" cy="75" r="55" stroke="#C4AFFA" stroke-dasharray="4 5"/><circle cx="85" cy="75" r="42" fill="#9067E6"/><path d="M85 31C76 53 57 69 57 86a28 28 0 0 0 56 0c0-17-19-33-28-55Z" fill="#8EE8EE"/><path d="M65 85q2 17 16 21" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M34 49V24h25M111 24h25v25M136 101v25h-25M59 126H34v-25" stroke="#FFE09A" stroke-width="3.5" stroke-linecap="round"/><path class="dlscanline" d="M28 75h114" stroke="white" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="137" cy="32" r="11" fill="#FFE09A"/><path d="m132 32 4 4 6-7" stroke="#5630BC" stroke-width="2" stroke-linecap="round"/></svg></div>'''
+STATS = '''<div class="dlstats"><div class="dlstat"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11V4h7M21 4h7v7M28 21v7h-7M11 28H4v-7"/><circle cx="16" cy="16" r="6"/></svg><div><b>90.0%</b><small>Detection mAP@50 · 176 test images</small></div></div><div class="dlstat"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="2"/><rect x="18" y="4" width="10" height="10" rx="2"/><rect x="4" y="18" width="10" height="10" rx="2"/><rect x="18" y="18" width="10" height="10" rx="2"/></svg><div><b>5</b><small>Supported container categories</small></div></div><div class="dlstat"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m16 3 12 5v8c0 7-7 11-12 14C11 27 4 23 4 16V8Z"/><path d="m10 16 4 4 8-9"/></svg><div><b>4</b><small>Prediction views for stability assessment</small></div></div></div>'''
+PLACEHOLDER = '''<div class="dlplaceholder"><svg viewBox="0 0 110 100" fill="none" aria-hidden="true"><circle cx="55" cy="50" r="43" fill="#E9E3FA"/><circle cx="55" cy="50" r="32" stroke="#A99AD9" stroke-dasharray="4 4"/><circle cx="55" cy="50" r="17" fill="#C7B9EC"/><path d="M22 32V17h15M73 17h15v15M88 68v15H73M37 83H22V68" stroke="#7151BD" stroke-width="3" stroke-linecap="round"/><path class="dlscanline" d="M17 50h76" stroke="#7151BD" stroke-width="2"/></svg><b>Visual evidence workspace</b><span>Container outlines and water masks will appear here after analysis.</span></div>'''
 
 @st.cache_resource(show_spinner=False)
 def load_models():
@@ -71,7 +75,11 @@ def section(number,title):
 
 scan,research,method=st.tabs(['Live assessment','Performance','Method'])
 with scan:
-    control, verdict, visual = st.columns([0.85,1.03,1.22],gap='medium')
+    hero_slot=st.empty()
+    stats_slot=st.empty()
+    hero_slot.markdown(HERO,unsafe_allow_html=True)
+    stats_slot.markdown(STATS,unsafe_allow_html=True)
+    control, verdict, visual = st.columns([0.88,1.13,1.30],gap='medium')
     with control:
         section('01 / INPUT','Upload a photograph')
         uploaded=st.file_uploader('Choose a photograph',type=['jpg','jpeg','png','webp'],label_visibility='collapsed',help='Maximum 10 MB. Use a photograph you have permission to share.')
@@ -91,7 +99,7 @@ with scan:
             st.error(f'Unable to read image: {e}')
         clicked=st.button('Analyze environment',type='primary',use_container_width=True,disabled=im is None)
         if im is not None: st.image(preview(im[:,:,::-1],340,130),caption='Input photograph')
-        st.caption('Water segmentation supports tires and vases. Do not upload sensitive photographs.')
+        st.markdown('<div class="dluploadnote">Water masks: tires and vases. Avoid uploading sensitive photographs.</div>',unsafe_allow_html=True)
     key=hashlib.sha256(raw).hexdigest() if raw is not None and im is not None else None
     if clicked:
         st.session_state.pop('dl_result',None)
@@ -106,6 +114,9 @@ with scan:
             with verdict: st.error(f'Analysis could not be completed: {e}')
     saved=st.session_state.get('dl_result')
     ready=saved is not None and saved[0]==key and im is not None
+    if ready:
+        hero_slot.empty()
+        stats_slot.empty()
     with verdict:
         section('02 / DECISION','Assessment result')
         if not ready:
@@ -115,11 +126,11 @@ with scan:
             kind,title,msg,water,matched=decision(res)
             css='review' if kind=='review' else ''
             icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg>'
-            label='ACTION ALERT' if kind=='action' else 'REVIEW ALERT'
+            label='PREVENTIVE ACTION ALERT' if kind=='action' else 'INSPECTION ALERT'
             st.markdown(f'<div class="dlalert {css}" role="status"><div class="dlalertlabel">{icon}{label}</div><strong>{title}</strong><p>{msg}</p></div>',unsafe_allow_html=True)
             water_text='Detected' if water else 'Not detected'
             match_text=f'{matched} matched' if matched else 'No match'
-            container_text=f"{len(res['boxes'])} detected" if res['boxes'] else 'Not detected'
+            container_text=html.escape(', '.join(dict.fromkeys(b['name'].replace('-', ' ') for b in res['boxes']))) if res['boxes'] else 'Not detected'
             st.markdown(f'<div class="dlrows"><div class="dlrow"><span>Supported containers</span><b>{container_text}</b></div><div class="dlrow"><span>Visible water evidence</span><b class="{"found" if water else ""}">{water_text}</b></div><div class="dlrow"><span>Container–water match</span><b>{match_text}</b></div></div>',unsafe_allow_html=True)
             st.markdown(f'<div class="dlmetrics"><div class="dlmetric"><small>Uncertainty index ↓</small><strong>{res["uncertainty"]:.2f}</strong></div><div class="dlmetric"><small>Inference time</small><strong>{elapsed:.2f}s</strong></div></div>',unsafe_allow_html=True)
     with visual:
@@ -131,7 +142,7 @@ with scan:
         elif im is not None:
             st.image(preview(im[:,:,::-1]),caption='Awaiting analysis')
         else:
-            st.info('Annotated image will appear here.')
+            st.markdown(PLACEHOLDER,unsafe_allow_html=True)
     st.caption('Environmental image assessment only. Not a dengue diagnosis or safety certification. Verify findings in person; the uncertainty index is not a risk probability.')
     if ready:
         with st.expander('Technical details and exports',expanded=False):
@@ -163,6 +174,7 @@ with research:
     with b:
         st.markdown('#### Uncertainty comparison')
         st.caption('AURC (lower is better) · screened validation and test')
+        st.bar_chart(pd.DataFrame({'Method':['Confidence','TTA only','Combined'],'Test':[.193613,.486303,.184894]}).set_index('Method'),color='#7653D4',height=180)
         st.dataframe(pd.DataFrame({'Method':['Confidence','TTA only','Combined'],'Validation':[.235163,.599205,.241387],'Test':[.193613,.486303,.184894]}),hide_index=True,use_container_width=True)
         st.warning('The test improvement is small and statistically inconclusive. 95% bootstrap CI for AURC difference: −0.0360 to +0.0063. Confidence alone was better on validation.')
     graph=ROOT/'figures/final_test_risk_coverage.png'
